@@ -426,6 +426,8 @@ while not exit:
             #y_path += velo_path
             #y -= velo
 
+    
+
     if w and y>-2: # key = k_(the key) events
         if y>0 and scene == 1 and (not d and not a) and (not poi_next) and not poi: # y<1080-height
             move,right,hist_right[0] = True,"none","no"
@@ -458,24 +460,8 @@ while not exit:
             y_path += velo_path
             y -= velo
             hist[0] ="w"
-
-
-
-        #elif poi and a:
-            #x_path += velo_path
-            #x -= velo
-            #hist[0] ="a"
-        #elif poi and d:
-            #x_path += velo_path
-            #x -= velo
-            #hist[0] ="d"
-    #elif  w and ( a or d or s):
-        #move = False
-        #right = "none"
-        #hist_right[0] = "no"
-        #hist[0] ="none"
         
-    if s and not w and y<603:
+    if s and not w and y<700:
         if scene == 1 and not d and not a and not poi_next and not poi: # y<1080-height
             move,right,hist_right[0] = True,"none","no"
         elif scene == 2:
@@ -642,10 +628,10 @@ while not exit:
 
     if poi:
         blok = "yes"
-        velo = -2
+        velo = -1
         velo_path = -15
     else:
-        velo = 2 # up down direction
+        velo = 1 # up down direction
         velo_path = 15 # up down direction
 
     print("velo:",velo)
