@@ -642,28 +642,29 @@ while not exit:
         start = False
         scene = 1
 
+    dust_click = "not found"
+    scrap_click = "not found"
+    ring_click = "not found"
+
     if scene == 1: # set of main area and secondary areas
         
         if clicks == True:
             if poi_dot:
-                if items_found < 3:
-                    items_found = 1
+                dust_click = "found"
                 canvas_blit_labels("dust")
                 
             elif poi_scraps:
-                if items_found < 3:
-                    items_found = 2
+                scrap_click = "found"
                 canvas_blit_labels("scrap")
             elif poi_cracks:
-                if items_found < 3:
-                    items_found = 3
+                ring_click = "found"
                 canvas_blit_labels("ring")
 
         print("hist[0]",hist[0]) # one key
         print("hist[1]",hist[1]) # second key
 
 
-        if poi_next and items_found == 3:
+        if poi_next and dust_click == "found" and scrap_click == "found" and ring_click == "found":
             poi_next = False
 
             scene = 2
@@ -680,7 +681,7 @@ while not exit:
 
             
 
-        elif poi_next and items_found < 3:
+        elif poi_next and (dust_click != "found" or scrap_click != "found" or ring_click != "found"):
             print("you need to find all 3 items before you can go to the next scene")
                             
     pygame.display.update()
