@@ -634,7 +634,7 @@ while not exit:
         velo = 1 # up down direction
         velo_path = 15 # up down direction
 
-    print("velo:",velo)
+    #print("velo:",velo)
     
 
     if start:
@@ -660,8 +660,8 @@ while not exit:
                 ring_click = "found"
                 canvas_blit_labels("ring")
 
-        print("hist[0]",hist[0]) # one key
-        print("hist[1]",hist[1]) # second key
+        #print("hist[0]",hist[0]) # one key
+        #print("hist[1]",hist[1]) # second key
 
 
         if poi_next and dust_click == "found" and scrap_click == "found" and ring_click == "found":
