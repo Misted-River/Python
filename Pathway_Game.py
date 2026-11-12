@@ -347,6 +347,10 @@ move = "none"
 start = True
 restraints = False
 
+dust_click = "not found"
+scrap_click = "not found"
+ring_click = "not found"
+
 pygame.mixer.music.play(-1) # start music -> plays indefinitely
 pygame.mixer.music.set_volume(0.2)
 
@@ -384,7 +388,6 @@ while not exit:
         move = False
         right = "none"
 
-    
         
 
     """if shift:
@@ -642,9 +645,10 @@ while not exit:
         start = False
         scene = 1
 
-    dust_click = "not found"
-    scrap_click = "not found"
-    ring_click = "not found"
+    
+    print("dust_click:",dust_click)
+    print("scrap_click:",scrap_click)
+    print("ring_click:",ring_click)
 
     if scene == 1: # set of main area and secondary areas
         
@@ -673,6 +677,7 @@ while not exit:
 
             x_path = 0
             y_path = 0
+
 
             x = 800 # position x
             y = 345 # position y
