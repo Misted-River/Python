@@ -36,7 +36,7 @@ pygame.draw.rect(canvas, (255, 0, 0), (10, 10, 100, 100))
 position = (0,0)
 bottom_line_height = 100 # move based on this height, which is centered
 
-pygame.mixer.music.load(resource_path('Walking The Pathways - Version 6.wav')) # load music
+pygame.mixer.music.load(resource_path('Untitlede.wav')) # load music
 
 # set up objects
 path = pygame.image.load(resource_path('pa_plave.png')).convert_alpha() # patyhway moves -> surface2
