@@ -95,7 +95,7 @@ background = pygame.transform.smoothscale(background,(w,h)) # resizing image
 dot = pygame.transform.smoothscale(dot,(15,10)) # resizing image
 
 
-player.set_colorkey((255,255,255))
+#player.set_colorkey((255,255,255))
 dot.set_colorkey((255,255,255))
 
 
