@@ -69,6 +69,8 @@ back = pygame.image.load(resource_path('back.png')).convert_alpha() # cosmic dus
 
 # #----------------------------------------------------------------------------------
 path_rect = path.get_rect()
+p2_rect = path_scene2.get_rect()
+
 
 width_path = path_rect.width
 height_path = path_rect.height
@@ -89,8 +91,9 @@ dust = pygame.transform.smoothscale(dust,(width_path*1.7, height_path*1.7))
 scrap = pygame.transform.smoothscale(scrap,(width_path*1.7, height_path*1.7))
 cracks = pygame.transform.smoothscale(cracks,(width_path*1.7, height_path*1.7))
 line = pygame.transform.smoothscale(line,(width_path*1.7, height_path*1.7))
-background = pygame.transform.smoothscale(background,(1920,1080)) # resizing image
+background = pygame.transform.smoothscale(background,(w,h)) # resizing image
 dot = pygame.transform.smoothscale(dot,(15,10)) # resizing image
+
 
 player.set_colorkey((255,255,255))
 dot.set_colorkey((255,255,255))
@@ -432,194 +435,77 @@ while not exit:
             #y_path += velo_path
             #y -= velo
 
-    
-
-    if w and y>-2: # key = k_(the key) events
-        if y>0 and scene == 1 and (not d and not a) and (not poi_next) and not poi: # y<1080-height
-            move,right,hist_right[0] = True,"none","no"
-        elif scene == 2:
-            move,right,hist_right[0] = True,"none","no"
-        
-        if not poi and not poi_next:
-            y -= velo
-            hist[0] ="w"
-            if blok !="yes" and not poi_next and scene == 1: # (y>0 and y_path<310)and x_path<-10 and 
-                y_path += velo_path
-            elif not s and scene == 2:
-                y_path += velo_path
-        
-        if poi and hist[0] == "s": # fine
-            y_path -= velo_path
-            y += velo
-            hist[0] ="s"
-        
-        elif poi and hist[0] == "d":
-            x_path -= velo_path
-            x += velo
-            hist[0] ="d"
-        
-        elif poi and hist[0] == "a":
-            x_path += velo_path
-            x -= velo
-            hist[0] ="a"
-        elif poi and hist[0] == "w":
-            y_path += velo_path
-            y -= velo
-            hist[0] ="w"
-        
-    if s and not w and y<700:
-        if scene == 1 and not d and not a and not poi_next and not poi: # y<1080-height
-            move,right,hist_right[0] = True,"none","no"
-        elif scene == 2:
-            move,right,hist_right[0] = True,"none","no"
-        
-        if not poi and not a and not d and not poi_next:
-            y += velo
-            hist[0] ="s"
-        
-            if blok !="yes" and (not w) and scene == 1:  #and (y_path>-2525)ssssss
-                y_path -= velo_path
-            elif (not w) and scene == 2:
-                y_path -= velo_path
-        
-        if poi and hist[0] == "w":
-            y -= velo
-            hist[0] ="w"
-            #y_path += velo_path
-        if poi and hist[0] == "d":
-            x += velo
-            hist[0] ="d"
-            #x_path -= velo_path
-        if poi and hist[0] == "a":
-            x -= velo
-            #y_path += velo_path
-            hist[0] ="a"
-        if poi and hist[0] == "s":
-            y += velo         
-            #y_path -= velo_path
-    elif s and (w or a or d):
-        #move = False
-        hist_right[0] = "no"
-        hist[0] ="none"
-        if s and a and not d and not w:
-            y -= velo
-            x += velo
-            #y_path += velo_path
-            right = "no"
-        elif s and d and not a and not w:
-            print("s and d")
-            y += velo
-            x -= velo
-            #y_path -= velo_path
-            right = "yes"
-        elif s and w and not a and not d:
-            y += velo
-            y_path -= velo_path
-            right = "none"
-
-    
-
-    if a and not w and not d and x>-15: # stops at edge of screen and when path outline is touched yes, wokrks on smaller screen
-        if scene == 1:
-            move,right,hist_right[0] = True,"none","no"
-        elif scene == 2:
-            move,right,hist_right[0] = True,"none","no"
-        if not poi:
-            x -= velo
-            hist[0] ="a"
-            if blok !="yes" and (not d) and not poi_next and scene == 1: # (x_path<-20)
-                x_path += velo_path 
-
-            elif (not d) and scene == 2:
-                x_path += velo_path
-    
-        
-        if poi and hist[0] == "d":
-            x += velo
-            x_path -= velo_path
-            hist[0] ="d"
-        if poi and hist[0] == "w":
-            y -= velo
-            y_path += velo_path
-            hist[0] ="w"
-        if poi and hist[0] == "s":
-            y += velo
-            y_path -= velo_path
-            hist[0] ="s"
-        if poi and hist[0] == "a":
-            x -= velo
-            x_path += velo_path
-            hist[0] ="a"
-    elif a and ( w or s or d):
-        #move = False
-        right = "none"
-        hist_right[0] = "none"
-        hist[0] ="none"
-
-    if d and not w and not a : #and x<1200 
-        if x>0 and scene == 1: 
-            move,right,hist_right[0] = True,"yes","yes"
-        elif scene == 2:
-            move,right,hist_right[0] = True,"yes","yes"
-        
-        if not poi and restraints == False:
-            x += velo
-            hist[0] ="d"
-            if blok !="yes" and (not a)  and not poi_next and scene == 1:  #(x<1920-width and x_path>-1200)
-                x_path -= velo_path
-            elif (not a) and scene == 2:
-                x_path -= velo_path
-        
-        elif poi and hist[0] == "a":
-            x -= velo
-            x_path += velo_path
-            hist[0] ="a"
-        elif poi and hist[0] == "w":
-            y -= velo
-            y_path += velo_path
-            hist[0] ="w"
-        elif poi and hist[0] == "s":
-            y += velo
-            y_path -= velo_path
-            hist[0] ="s"
-        elif poi and hist[0] == "d":
-            x += velo
-            x_path -= velo_path
-            hist[0] ="d"
-    elif d and (w or s or a):
-        #move = False
-        right = "none"
-        hist_right[0] = "yes"
-        hist[0] ="none"
-
-    
     offset = (x - x_path), (y - y_path)
     over_off = (x_path - mx ), (y_path - my)
-    
+        
     poi = path_mask.overlap(player_mask,(offset))
     poi_scraps = dot_mask.overlap(scrap_mask,(over_off))
     poi_cracks = dot_mask.overlap(cracks_mask,(over_off))
     poi_dot = dot_mask.overlap(dust_mask,(over_off))
-    
+        
     poi_next = line_mask.overlap(player_mask,(offset))
-
+    
     if (hist[0] == "none") and poi :
         if w and a:
             hist[0] ="a"
-            timer.tick(10)
             hist[0] ="w"
         if w and d:
             hist[0] ="d"
-            timer.tick(10)
             hist[0] ="w"
         if s and a:
             hist[0] ="a"
-            timer.tick(10)
             hist[0] ="s"
         if s and d:
             hist[0] ="d"
-            timer.tick(10)
             hist[0] ="s"
+
+        # 1. Save safe positions before moving
+    old_x, old_y = x, y
+    old_x_path, old_y_path = x_path, y_path
+    move = False
+
+    # 2. Move normally
+    if keys[pygame.K_w]:
+        move = True
+        y -= velo
+        y_path += velo_path
+    if keys[pygame.K_s]:
+        move = True
+        y += velo
+        y_path -= velo_path
+    if keys[pygame.K_a]:
+        move = True
+        right = "no"
+        hist_right[0] = "no"
+        x -= velo
+        x_path += velo_path
+    if keys[pygame.K_d]:
+        move = True
+        right = "yes"
+        hist_right[0] = "yes"
+        x += velo
+        x_path -= velo_path
+    
+    offset = (int(x - x_path), int(y - y_path))
+
+    # Wall collision check
+    if path_mask.overlap(player_mask, offset):
+        x, y = old_x, old_y
+        x_path, y_path = old_x_path, old_y_path
+
+    # Next scene line check
+    if scene == 1 and line_mask.overlap(player_mask, offset):
+        if dust_click == "found" and scrap_click == "found" and ring_click == "found":
+            scene = 2
+            path = path_scene2
+            path_mask = pygame.mask.from_surface(path_scene2)
+            x_path, y_path = 0, 0
+            x, y = 800, 345
+        else:
+            # Block player from crossing the line early
+            x, y = old_x, old_y
+            x_path, y_path = old_x_path, old_y_path
+            print("You need to find all 3 items before you can go to the next scene")
     
 
     # variables for movement speed
@@ -634,7 +520,7 @@ while not exit:
         velo_path = 15 # up down direction
 
     #print("velo:",velo)
-    
+    print("tewst:",velo_path)
 
     if start:
         print("start intro cutscenes")
