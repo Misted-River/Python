@@ -62,6 +62,8 @@ comet_3 = pygame.image.load(resource_path('3.png')).convert_alpha() # cosmic dus
 comet_4 = pygame.image.load(resource_path('4.png')).convert_alpha() # cosmic dust on pathways, move same as path
 comet_5 = pygame.image.load(resource_path('5.png')).convert_alpha() # cosmic dust on pathways, move same as path
 
+back = pygame.image.load(resource_path('back.png')).convert_alpha() # cosmic dust on pathways, move same as path
+
 # right / left -> will be flipped
 # top/ down will be flipped
 
@@ -127,7 +129,7 @@ frame = 0
 #velo_path = 1 # up down direction
 
 pygame.event.get()
-pygame.display.set_icon(background)
+pygame.display.set_icon(back) # icon for window
 
 def canv_blit_rest():
     canvas.blit(dot, (mx,my)) # render image onto surface, original position
@@ -149,11 +151,11 @@ def canvas_blit_scene1(move,scene):
             if right == "yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(15)
                 canv_blit_rest()
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(15)
                 canv_blit_rest()
             
         elif move == True and frame == 2:
@@ -161,54 +163,55 @@ def canvas_blit_scene1(move,scene):
             if right=="yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(15)
                 canv_blit_rest()
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(15)
                 canv_blit_rest()
         elif move == True and frame == 3:
             player = comet_3
             if right=="yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(15)
                 canv_blit_rest()
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(15)
                 canv_blit_rest()
         elif move == True and frame == 4:
             player = comet_4
             if right=="yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(15)
                 canv_blit_rest()
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(15)
                 canv_blit_rest()
         elif move == True and frame == 5:
             player = comet_5
             if right=="yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(15)
                 canv_blit_rest()
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(15)
                 canv_blit_rest()
         else:
             player = comet_3
             if hist_right[0] == "yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(15)
                 canv_blit_rest()
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
+                timer.tick(15)
                 canv_blit_rest()
 
         
@@ -221,66 +224,66 @@ def canvas_blit_scene1(move,scene):
             if right == "yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(20)
                 
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(20)
                     
         elif move == True and frame == 2:
             player = comet_2
             if right=="yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(20)
                 
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(20)
                 
         elif move == True and frame == 3:
             player = comet_3
             if right=="yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(20)
                 
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(20)
                 
         elif move == True and frame == 4:
             player = comet_4
             if right=="yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(20)
                 
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(20)
                 
         elif move == True and frame == 5:
             player = comet_5
             if right=="yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(20)
                 
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(20)
                 
         else:
             player = comet_3
             if hist_right[0] == "yes":
                 player = pygame.transform.flip(player, True, False)
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                timer.tick(10)
+                timer.tick(20)
                 
             else:
                 canvas.blit(player, (x,y)) # render image onto surface, original position
-                
+                timer.tick(20)
 
             
     
@@ -482,19 +485,19 @@ while not exit:
         if poi and hist[0] == "w":
             y -= velo
             hist[0] ="w"
-            y_path += velo_path
+            #y_path += velo_path
         if poi and hist[0] == "d":
             x += velo
             hist[0] ="d"
-            x_path -= velo_path
+            #x_path -= velo_path
         if poi and hist[0] == "a":
             x -= velo
-            y_path += velo_path
+            #y_path += velo_path
             hist[0] ="a"
         if poi and hist[0] == "s":
             y += velo         
-            y_path -= velo_path
-    elif s and (w or a or d or w):
+            #y_path -= velo_path
+    elif s and (w or a or d):
         #move = False
         hist_right[0] = "no"
         hist[0] ="none"
@@ -504,9 +507,10 @@ while not exit:
             #y_path += velo_path
             right = "no"
         elif s and d and not a and not w:
+            print("s and d")
             y += velo
-            x += velo
-            y_path -= velo_path
+            x -= velo
+            #y_path -= velo_path
             right = "yes"
         elif s and w and not a and not d:
             y += velo
@@ -515,7 +519,7 @@ while not exit:
 
     
 
-    if a and not w and not s and not d and x>-15: # stops at edge of screen and when path outline is touched yes, wokrks on smaller screen
+    if a and not w and not d and x>-15: # stops at edge of screen and when path outline is touched yes, wokrks on smaller screen
         if scene == 1:
             move,right,hist_right[0] = True,"none","no"
         elif scene == 2:
@@ -552,7 +556,7 @@ while not exit:
         hist_right[0] = "none"
         hist[0] ="none"
 
-    if d and not w and not s and not a : #and x<1200 
+    if d and not w and not a : #and x<1200 
         if x>0 and scene == 1: 
             move,right,hist_right[0] = True,"yes","yes"
         elif scene == 2:
@@ -589,14 +593,6 @@ while not exit:
         hist[0] ="none"
 
     
-   
-
-    if scene == 1:
-        canvas_blit_scene1(move,1)
-    elif scene == 2:
-        canvas_blit_scene1(move,2)
-
-
     offset = (x - x_path), (y - y_path)
     over_off = (x_path - mx ), (y_path - my)
     
@@ -650,6 +646,8 @@ while not exit:
     print("scrap_click:",scrap_click)
     print("ring_click:",ring_click)
 
+    
+
     if scene == 1: # set of main area and secondary areas
         
         if clicks == True:
@@ -688,8 +686,13 @@ while not exit:
 
         elif poi_next and (dust_click != "found" or scrap_click != "found" or ring_click != "found"):
             print("you need to find all 3 items before you can go to the next scene")
-                            
+
+           
     pygame.display.update()
+    if scene == 1:
+        canvas_blit_scene1(move,1)
+    elif scene == 2:
+        canvas_blit_scene1(move,2)
 
 pygame.quit()
 
