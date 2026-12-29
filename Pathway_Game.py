@@ -48,7 +48,9 @@ dust = pygame.image.load(resource_path('cosmic_dust.png')).convert_alpha() # cos
 dot = pygame.image.load(resource_path('dot.png')).convert_alpha() # cosmic dust on pathways, move same as path
 scrap = pygame.image.load(resource_path('city_scrap.png')).convert_alpha() # cosmic dust on pathways, move same as path
 cracks = pygame.image.load(resource_path('cracks.png')).convert_alpha() # cosmic dust on pathways, move same as path
+
 line = pygame.image.load(resource_path("line.png")).convert_alpha() # line to go to next scene
+#sc3_line = pygame.image.load(resource_path("sc3_line.png")).convert_alpha() # line to go to next scene
 
 # labels in scene 1
 dust_label = pygame.image.load(resource_path('dust_label.png')).convert_alpha() # cosmic dust on pathways, move same as path
@@ -483,6 +485,8 @@ while not exit:
             x, y = old_x, old_y
             x_path, y_path = old_x_path, old_y_path
             print("You need to find all 3 items before you can go to the next scene")
+    if scene == 2 and line_mask.overlap(player_mask, offset):
+        scene = 3
     
 
     # variables for movement speed
